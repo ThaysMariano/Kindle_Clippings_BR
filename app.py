@@ -12,7 +12,6 @@ if platform.system() == 'Windows':
 else:
     locale.setlocale(locale.LC_ALL, 'pt_BR.UTF-8')
 
-
 #Funcao para reescrever o campo de data
 def corrigir_data(recorte_original):
     #Exemplo: "Adicionado na data domingo, 14 de setembro de 2025, 12:48:00"
@@ -47,28 +46,61 @@ def corrigir_data(recorte_original):
     else: 
         return recorte_original
 
+#Remover itens repetidos no titulo
+def remover_repetidos_titulo(texto_original, caracter):
+
+    #Exemplo: Taylor-Jenkins-Reid-Os-Sete-Maridos-de-Evelyn-Hugo (Taylor Jenkins Reid)
+
+    linhas = texto_original.split("\n")
+
+    titulo_original = linhas[0]
+
+    if titulo_original.count(caracter) > 3:
+
+        novo_titulo = titulo_original.replace(caracter, " ")
+
+        linhas[0] = novo_titulo
+    
+        return "\n".join(linhas)
+    else:
+        return texto_original
+    
+
+#limpar quebras de linhas extras nos recortes
+def normalizar_recorte(texto_original):
+    linhas = texto_original.split("\n")
+
+    while linhas and not linhas[0].strip():
+        linhas.pop(0)
+
+    return "\n".join(linhas)
+
+
 
 #função principal
 def manipular_clippings(caminho_arquivo):
 
     #variavies
     lista_recortes = []
+    DELIMITADOR = "=========="
 
     #abre no modo leitura
     with codecs.open(caminho_arquivo, 'r', encoding='utf-8') as arquivo:
         conteudo_completo = arquivo.read()
     
-    #separar os recortes
+      #separar os recortes
     recortes = conteudo_completo.split("==========")
 
     for r in recortes:
+        r = normalizar_recorte(r)
         if not r.strip():
             continue
 
         recorte_tratado = corrigir_data(r)
+        recorte_tratado = remover_repetidos_titulo(recorte_tratado, "-")
         lista_recortes.append(recorte_tratado)
     
-    conteudo_final = "==========".join(lista_recortes)
+    conteudo_final = "==========\n".join(lista_recortes)
 
     #sobrescrever
     with codecs.open(caminho_arquivo, 'w', encoding='utf-8') as arquivo_saida:
