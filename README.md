@@ -1,13 +1,63 @@
 # 📚 Kindle_Clippings_BR
-Programa para formatação personalizada dos clippings do Kindle (pt-BR).
 
-Este projeto surgiu da necessidade de melhorar a formatação do meu próprio arquivo de recortes do Kindle, sendo uma solução 100% personalizada. O arquivo padrão costuma trazer datas extensas, frases desnecessariamente longas e informações pouco relevantes, o que acaba prejudicando a leitura.
+Programa em Python para organização e formatação personalizada dos recortes do Kindle (pt-BR).
 
-Este sistema aplica uma padronização mais limpa e alinhada ao meu fluxo de uso, resultando em um arquivo final mais organizado, direto e legível.
+O projeto surgiu da necessidade de melhorar a formatação do arquivo de recortes do Kindle, o `My Clippings`. O formato original contém informações extensas e pouco relevantes para a leitura dos recortes, tornando o arquivo difícil de consultar e organizar.
+
+A proposta do projeto é transformar esses dados em uma estrutura mais limpa, organizada e adequada para leitura, mantendo as informações realmente importantes de cada recorte.
 
 > Kindle Touch (4° Gen)
 
-## Alteração de data
+## Alteração Principal: Organização Por Livros
+
+Agora os recortes são salvos dentro de cada livro, facilitando a leitura e exibição. 
+
+Estrutura original do My Clippings:
+```bash
+Título (Autor)
+Posição/Página | Data
+Recorte
+
+==========
+
+Título (Autor)
+Posição/Página | Data
+Recorte
+
+=========
+
+[...]
+```
+
+Nova estrutura:
+```bash
+Titulo
+Autor
+
+    Data
+    > Recorte
+
+    Data 
+    > Recorte
+
+    [...]
+
+Titulo
+Autor
+
+    Data
+    > Recorte
+
+    [...]
+
+
+[...]
+```
+
+
+## Alterações Secundárias: 
+
+### Exibição das Datas
 
 **Original:** "Adicionado na data domingo, 14 de setembro de 2025, 12:48:00"
 
@@ -19,8 +69,3 @@ formato_entrada = "%A, %d de %B de %Y, %H:%M:%S"
 formato_saida = "%d de %B de %Y, às %Hh:%Mmin."
 ```
 
-## Alteração em Títulos
-
-**Original:** "Taylor-Jenkins-Reid-Os-Sete-Maridos-de-Evelyn-Hugo (Taylor Jenkins Reid)"
-
-**Formatado:** "Taylor Jenkins Reid Os Sete Maridos de Evelyn Hugo (Taylor Jenkins Reid)"
